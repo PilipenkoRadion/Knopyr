@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Подключение Telegram — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Настройка</span>
+<h1 class="kr-title">Подключите Telegram-аккаунт</h1>
+<p class="kr-subtitle">Нужно один раз — Kronyr использует этот аккаунт, чтобы читать открытую статистику каналов и групп.</p>
+
+<div class="kr-stepper">
+  <div class="kr-step active"><span class="kr-step-dot">1</span>Телефон</div>
+  <div class="kr-step-line"></div>
+  <div class="kr-step"><span class="kr-step-dot">2</span>Код</div>
+  <div class="kr-step-line"></div>
+  <div class="kr-step"><span class="kr-step-dot">3</span>Пароль</div>
+</div>
+
+<div class="kr-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="kr-field">
+      <label class="kr-label">{{ form.phone.label }}</label>
+      {{ form.phone }}
+      {% if form.phone.errors %}<div class="kr-error">⚠ {{ form.phone.errors|striptags }}</div>{% endif %}
+      <div class="kr-hint">В международном формате, например +380501234567</div>
+    </div>
+    <button type="submit" class="kr-btn">Отправить код →</button>
+  </form>
+</div>
+
+{% endblock %}

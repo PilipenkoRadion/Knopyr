@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ channel.channel_name }} — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Канал</span>
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+  <div>
+    <h1 class="kr-title" style="margin-bottom:4px;">{{ channel.channel_name }}</h1>
+    <p class="kr-channel-meta">{{ channel.channel_id }}</p>
+  </div>
+  <form method="post" action="{% url 'telegram_channel_refresh' channel.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="kr-btn kr-btn-sm">🔄 Обновить статистику</button>
+  </form>
+</div>
+
+{% if channel.channel_description %}
+  <p class="kr-subtitle">{{ channel.channel_description }}</p>
+{% endif %}
+
+{% if latest %}
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0;">
+    <span class="kr-badge">👥 {{ latest.subscribers }} подписчиков</span>
+    <span class="kr-badge kr-badge-muted">👁 {{ latest.avg_views }} ср. просмотров</span>
+    <span class="kr-badge kr-badge-muted">↗ {{ latest.avg_forwards }} ср. репостов</span>
+    <span class="kr-badge kr-badge-muted">📊 {{ latest.engagement_rate }}% вовлечённость</span>
+    <span class="kr-badge kr-badge-muted">🖼 {{ latest.media_ratio }}% с медиа</span>
+  </div>
+  <p class="kr-hint" style="margin-bottom: 24px;">Последний снимок: {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
+{% endif %}
+
+{% if metrics|length > 1 %}
+  <div class="kr-card">
+    <p class="kr-label" style="margin-bottom:16px;">Подписчики во времени</p>
+    <canvas id="subsChart" height="90"></canvas>
+  </div>
+  <div class="kr-card">
+    <p class="kr-label" style="margin-bottom:16px;">Просмотры и вовлечённость</p>
+    <canvas id="engChart" height="90"></canvas>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script>
+    const labels = {{ chart_labels|safe }};
+    const gridColor = "#242a38";
+    const tickColor = "#9498a8";
+
+    new Chart(document.getElementById('subsChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Подписчики', data: {{ chart_subscribers|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#eef0f5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { ticks: { color: tickColor }, grid: { color: gridColor } },
+        }
+      }
+    });
+
+    new Chart(document.getElementById('engChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Ср. просмотры', data: {{ chart_avg_views|safe }}, borderColor: '#4ade80', tension: 0.3 },
+          { label: 'Вовлечённость %', data: {{ chart_engagement|safe }}, borderColor: '#f87171', tension: 0.3 },
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#eef0f5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { ticks: { color: tickColor }, grid: { color: gridColor } },
+        }
+      }
+    });
+  </script>
+{% elif metrics|length == 1 %}
+  <div class="kr-card kr-empty">
+    <div class="kr-empty-icon">📈</div>
+    <p class="kr-subtitle" style="margin:0;">Пока только один снимок статистики. Нажми «Обновить статистику», чтобы начать строить график динамики.</p>
+  </div>
+{% else %}
+  <div class="kr-card kr-empty">
+    <div class="kr-empty-icon">📈</div>
+    <p class="kr-subtitle" style="margin:0;">Статистики ещё нет. Нажми «Обновить статистику» выше.</p>
+  </div>
+{% endif %}
+
+{% endblock %}

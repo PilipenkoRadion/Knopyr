@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Groups — Kronyr{% endblock %}
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px;">
+  <div>
+    <span class="kr-eyebrow">Analytics</span>
+    <h1 class="kr-title" style="margin-bottom: 0;">Tracked groups</h1>
+  </div>
+  <a href="{% url 'telegram_group_add' %}" class="kr-btn">+ Add group</a>
+</div>
+
+{% if groups %}
+  <div class="kr-card">
+    {% for group in groups %}
+      <a href="{% url 'telegram_group_detail' group.pk %}" style="text-decoration: none; color: inherit;">
+        <div class="kr-channel-row">
+          <div>
+            <div class="kr-channel-name">{{ group.group_name }}</div>
+            <div class="kr-channel-meta">{{ group.group_id }}</div>
+          </div>
+          <span class="kr-channel-meta">{{ group.created_at|date:"d.m.Y" }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="kr-card kr-empty">
+    <div class="kr-empty-icon">💬</div>
+    <p class="kr-subtitle" style="margin: 0 0 16px;">No groups tracked yet.</p>
+    <a href="{% url 'telegram_group_add' %}" class="kr-btn">+ Add your first group</a>
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Добавить группу — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Аналитика</span>
+<h1 class="kr-title">Добавить группу</h1>
+<p class="kr-subtitle">Укажи username (@group) или числовой ID чата — название, описание и первый снимок статистики подтянутся из Telegram автоматически.</p>
+
+<div class="kr-card">
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="kr-error" style="margin-bottom:16px;">⚠ {{ form.non_field_errors|striptags }}</div>{% endif %}
+    <div class="kr-field">
+      <label class="kr-label">{{ form.group_id.label }}</label>
+      {{ form.group_id }}
+      {% if form.group_id.errors %}<div class="kr-error">⚠ {{ form.group_id.errors|striptags }}</div>{% endif %}
+      <div class="kr-hint">Например: @kronyr_chat или -1001234567890</div>
+    </div>
+    <button type="submit" class="kr-btn">Добавить →</button>
+  </form>
+</div>
+
+{% endblock %}

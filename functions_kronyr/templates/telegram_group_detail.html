@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ group.group_name }} — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Группа</span>
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+  <div>
+    <h1 class="kr-title" style="margin-bottom:4px;">{{ group.group_name }}</h1>
+    <p class="kr-channel-meta">{{ group.group_id }}</p>
+  </div>
+  <form method="post" action="{% url 'telegram_group_refresh' group.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="kr-btn kr-btn-sm">🔄 Обновить статистику</button>
+  </form>
+</div>
+
+{% if group.group_description %}
+  <p class="kr-subtitle">{{ group.group_description }}</p>
+{% endif %}
+
+{% if latest %}
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0;">
+    <span class="kr-badge">👥 {{ latest.members }} участников</span>
+    <span class="kr-badge kr-badge-muted">🙋 {{ latest.active_participants }} активных</span>
+    <span class="kr-badge kr-badge-muted">💬 {{ latest.messages_per_active_user }} сообщ./чел.</span>
+  </div>
+  <p class="kr-hint" style="margin-bottom: 24px;">Последний снимок: {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
+{% endif %}
+
+{% if metrics|length > 1 %}
+  <div class="kr-card">
+    <p class="kr-label" style="margin-bottom:16px;">Участники во времени</p>
+    <canvas id="membersChart" height="90"></canvas>
+  </div>
+  <div class="kr-card">
+    <p class="kr-label" style="margin-bottom:16px;">Активные участники</p>
+    <canvas id="activeChart" height="90"></canvas>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script>
+    const labels = {{ chart_labels|safe }};
+    const gridColor = "#242a38";
+    const tickColor = "#9498a8";
+
+    new Chart(document.getElementById('membersChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Участники', data: {{ chart_members|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#eef0f5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { ticks: { color: tickColor }, grid: { color: gridColor } },
+        }
+      }
+    });
+
+    new Chart(document.getElementById('activeChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Активные участники', data: {{ chart_active|safe }}, borderColor: '#4ade80', tension: 0.3 },
+        ]
+      },
+      options: {
+        plugins: { legend: { labels: { color: '#eef0f5' } } },
+        scales: {
+          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+          y: { ticks: { color: tickColor }, grid: { color: gridColor } },
+        }
+      }
+    });
+  </script>
+{% elif metrics|length == 1 %}
+  <div class="kr-card kr-empty">
+    <div class="kr-empty-icon">📈</div>
+    <p class="kr-subtitle" style="margin:0;">Пока только один снимок статистики. Нажми «Обновить статистику», чтобы начать строить график динамики.</p>
+  </div>
+{% else %}
+  <div class="kr-card kr-empty">
+    <div class="kr-empty-icon">📈</div>
+    <p class="kr-subtitle" style="margin:0;">Статистики ещё нет. Нажми «Обновить статистику» выше.</p>
+  </div>
+{% endif %}
+
+{% endblock %}

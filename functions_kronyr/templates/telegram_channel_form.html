@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Добавить канал — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Аналитика</span>
+<h1 class="kr-title">Добавить канал</h1>
+<p class="kr-subtitle">Укажи username (@channel) или числовой ID — название, описание и первый снимок статистики подтянутся из Telegram автоматически.</p>
+
+<div class="kr-card">
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="kr-error" style="margin-bottom:16px;">⚠ {{ form.non_field_errors|striptags }}</div>{% endif %}
+    <div class="kr-field">
+      <label class="kr-label">{{ form.channel_id.label }}</label>
+      {{ form.channel_id }}
+      {% if form.channel_id.errors %}<div class="kr-error">⚠ {{ form.channel_id.errors|striptags }}</div>{% endif %}
+      <div class="kr-hint">Например: @durov или -1001234567890</div>
+    </div>
+    <button type="submit" class="kr-btn">Добавить →</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Подключение Telegram — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Настройка</span>
+<h1 class="kr-title">Введите код из Telegram</h1>
+<p class="kr-subtitle">Код пришёл в приложение Telegram на указанный номер.</p>
+
+<div class="kr-stepper">
+  <div class="kr-step done"><span class="kr-step-dot">✓</span>Телефон</div>
+  <div class="kr-step-line"></div>
+  <div class="kr-step active"><span class="kr-step-dot">2</span>Код</div>
+  <div class="kr-step-line"></div>
+  <div class="kr-step"><span class="kr-step-dot">3</span>Пароль</div>
+</div>
+
+<div class="kr-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="kr-field">
+      <label class="kr-label">{{ form.code.label }}</label>
+      {{ form.code }}
+      {% if form.code.errors %}<div class="kr-error">⚠ {{ form.code.errors|striptags }}</div>{% endif %}
+    </div>
+    <button type="submit" class="kr-btn">Подтвердить →</button>
+    <a href="{% url 'telegram_auth_phone' %}" class="kr-btn kr-btn-outline" style="margin-left:8px;">← Изменить номер</a>
+  </form>
+</div>
+
+{% endblock %}

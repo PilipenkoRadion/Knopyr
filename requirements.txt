@@ -1,0 +1,10 @@
+asgiref==3.12.1
+Django==6.1
+django-environ==0.14.0
+pyaes==1.6.1
+pyasn1==0.6.4
+rsa==4.9.1
+sqlparse==0.5.5
+Telethon==1.44.0
+tzdata==2026.3
+requests==2.32.3

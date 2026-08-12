@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Каналы — Kronyr{% endblock %}
+{% block content %}
+
+<span class="kr-eyebrow">Аналитика</span>
+<h1 class="kr-title">Каналы</h1>
+<p class="kr-subtitle">Отслеживаемые Telegram-каналы. Открой канал, чтобы посмотреть графики динамики.</p>
+
+<div style="margin-bottom: 20px;">
+  <a href="{% url 'telegram_channel_add' %}" class="kr-btn">+ Добавить канал</a>
+</div>
+
+<div class="kr-card">
+  {% if channels %}
+    {% for channel in channels %}
+      <div class="kr-channel-row">
+        <div>
+          <a href="{% url 'telegram_channel_detail' channel.pk %}" class="kr-channel-name" style="color: var(--text-primary); display:block;">{{ channel.channel_name }}</a>
+          <div class="kr-channel-meta">{{ channel.channel_id }} · добавлен {{ channel.created_at|date:"d.m.Y" }}</div>
+        </div>
+        <a href="{% url 'telegram_channel_detail' channel.pk %}" class="kr-btn kr-btn-outline kr-btn-sm">Открыть →</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="kr-empty">
+      <div class="kr-empty-icon">📡</div>
+      <p class="kr-subtitle" style="margin: 0 0 16px;">Пока нет добавленных каналов.</p>
+      <a href="{% url 'telegram_channel_add' %}" class="kr-btn">+ Добавить первый канал</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if is_paginated %}
+  <div style="display:flex; gap:8px; margin-top:16px; justify-content:center;">
+    {% if page_obj.has_previous %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.previous_page_number }}">← Назад</a>{% endif %}
+    <span class="kr-hint" style="align-self:center;">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>{% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}
