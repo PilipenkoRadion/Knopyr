@@ -1,0 +1,307 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kronyr 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-13 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+
+msgid "Kronyr — Telegram Analytics"
+msgstr "Kronyr — аналитика Telegram"
+
+msgid "Channels"
+msgstr "Каналы"
+
+msgid "Groups"
+msgstr "Группы"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "Connecting Telegram — Kronyr"
+msgstr "Подключение Telegram — Kronyr"
+
+msgid "Setup"
+msgstr "Настройка"
+
+msgid "Enter the code from Telegram"
+msgstr "Введите код из Telegram"
+
+msgid "The code was sent to the Telegram app on the specified number."
+msgstr "Код пришёл в приложение Telegram на указанный номер."
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Confirm →"
+msgstr "Подтвердить →"
+
+msgid "← Change number"
+msgstr "← Изменить номер"
+
+msgid "Two-factor authentication password"
+msgstr "Пароль двухфакторной аутентификации"
+
+msgid "This account has 2FA enabled — enter the Telegram cloud password."
+msgstr "На этом аккаунте включена 2FA — введите облачный пароль Telegram."
+
+msgid "Connect →"
+msgstr "Подключить →"
+
+msgid "Connect your Telegram account"
+msgstr "Подключите Telegram-аккаунт"
+
+msgid "You only need to do this once — Kronyr uses this account to read public channel and group statistics."
+msgstr "Нужно один раз — Kronyr использует этот аккаунт, чтобы читать открытую статистику каналов и групп."
+
+msgid "In international format, e.g. +380501234567"
+msgstr "В международном формате, например +380501234567"
+
+msgid "Send code →"
+msgstr "Отправить код →"
+
+msgid "Channel"
+msgstr "Канал"
+
+msgid "🔄 Refresh statistics"
+msgstr "🔄 Обновить статистику"
+
+msgid "subscribers"
+msgstr "подписчиков"
+
+msgid "avg. views"
+msgstr "ср. просмотров"
+
+msgid "avg. forwards"
+msgstr "ср. репостов"
+
+msgid "engagement"
+msgstr "вовлечённость"
+
+msgid "with media"
+msgstr "с медиа"
+
+msgid "Last snapshot:"
+msgstr "Последний снимок:"
+
+msgid "Subscribers over time"
+msgstr "Подписчики во времени"
+
+msgid "Views and engagement"
+msgstr "Просмотры и вовлечённость"
+
+msgid "Subscribers"
+msgstr "Подписчики"
+
+msgid "Avg. views"
+msgstr "Ср. просмотры"
+
+msgid "Engagement %"
+msgstr "Вовлечённость %"
+
+msgid "Only one statistics snapshot so far. Click “Refresh statistics” to start building the trend chart."
+msgstr "Пока только один снимок статистики. Нажми «Обновить статистику», чтобы начать строить график динамики."
+
+msgid "No statistics yet. Click “Refresh statistics” above."
+msgstr "Статистики ещё нет. Нажми «Обновить статистику» выше."
+
+msgid "Analytics"
+msgstr "Аналитика"
+
+msgid "Add channel — Kronyr"
+msgstr "Добавить канал — Kronyr"
+
+msgid "Add channel"
+msgstr "Добавить канал"
+
+msgid "Enter a username (@channel) or numeric ID — the name, description and first statistics snapshot will be pulled from Telegram automatically."
+msgstr "Укажи username (@channel) или числовой ID — название, описание и первый снимок статистики подтянутся из Telegram автоматически."
+
+msgid "e.g. @durov or -1001234567890"
+msgstr "Например: @durov или -1001234567890"
+
+msgid "Add →"
+msgstr "Добавить →"
+
+msgid "Channels — Kronyr"
+msgstr "Каналы — Kronyr"
+
+msgid "Tracked Telegram channels. Open a channel to see the trend charts."
+msgstr "Отслеживаемые Telegram-каналы. Открой канал, чтобы посмотреть графики динамики."
+
+msgid "+ Add channel"
+msgstr "+ Добавить канал"
+
+msgid "added"
+msgstr "добавлен"
+
+msgid "Open →"
+msgstr "Открыть →"
+
+msgid "No channels added yet."
+msgstr "Пока нет добавленных каналов."
+
+msgid "+ Add first channel"
+msgstr "+ Добавить первый канал"
+
+msgid "← Back"
+msgstr "← Назад"
+
+msgid "Next →"
+msgstr "Вперёд →"
+
+msgid "Search — Kronyr"
+msgstr "Поиск — Kronyr"
+
+msgid "Search for a channel or group"
+msgstr "Поиск канала или группы"
+
+msgid "Enter a username or numeric ID — data is fetched from Telegram in real time."
+msgstr "Введите username или числовой ID — данные подтягиваются из Telegram в реальном времени."
+
+msgid "Search →"
+msgstr "Найти →"
+
+msgid "group"
+msgstr "группа"
+
+msgid "channel"
+msgstr "канал"
+
+msgid "members"
+msgstr "участников"
+
+msgid "active out of last 30 posts"
+msgstr "активных за 30 постов"
+
+msgid "msg/person"
+msgstr "сообщ./чел."
+
+msgid "online"
+msgstr "онлайн"
+
+msgid "Analyzed %(count)s recent posts"
+msgstr "Проанализировано %(count)s последних постов"
+
+msgid "last post"
+msgstr "последний пост"
+
+msgid "Top post"
+msgstr "Топ-пост"
+
+msgid "views"
+msgstr "просмотров"
+
+msgid "+ Track this"
+msgstr "+ Добавить в отслеживание"
+
+msgid "Channel or group not found. Check the username/ID and try again."
+msgstr "Канал или группа не найдены. Проверьте username/ID и попробуйте снова."
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "active"
+msgstr "активных"
+
+msgid "Members over time"
+msgstr "Участники во времени"
+
+msgid "Active members"
+msgstr "Активные участники"
+
+msgid "Members"
+msgstr "Участники"
+
+msgid "Add group — Kronyr"
+msgstr "Добавить группу — Kronyr"
+
+msgid "Add group"
+msgstr "Добавить группу"
+
+msgid "Enter a username (@group) or numeric chat ID — the name, description and first statistics snapshot will be pulled from Telegram automatically."
+msgstr "Укажи username (@group) или числовой ID чата — название, описание и первый снимок статистики подтянутся из Telegram автоматически."
+
+msgid "e.g. @kronyr_chat or -1001234567890"
+msgstr "Например: @kronyr_chat или -1001234567890"
+
+msgid "Groups — Kronyr"
+msgstr "Группы — Kronyr"
+
+msgid "Tracked groups"
+msgstr "Отслеживаемые группы"
+
+msgid "+ Add group"
+msgstr "+ Добавить группу"
+
+msgid "No groups tracked yet."
+msgstr "Пока нет отслеживаемых групп."
+
+msgid "+ Add your first group"
+msgstr "+ Добавить первую группу"
+
+msgid "Login — Kronyr"
+msgstr "Вход — Kronyr"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Sign in to Kronyr"
+msgstr "Вход в Kronyr"
+
+msgid "Use your Kronyr site account. This is separate from your Telegram login, which you'll connect after signing in."
+msgstr "Используй свой аккаунт сайта Kronyr. Это отдельно от входа в Telegram, который ты подключишь после авторизации."
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "⚠ Invalid username or password."
+msgstr "⚠ Неверное имя пользователя или пароль."
+
+msgid "Login →"
+msgstr "Войти →"
+
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+msgid "Register here"
+msgstr "Зарегистрироваться"
+
+msgid "Register — Kronyr"
+msgstr "Регистрация — Kronyr"
+
+msgid "Get started"
+msgstr "Начало работы"
+
+msgid "Create your account"
+msgstr "Создай аккаунт"
+
+msgid "Sign up for Kronyr to search and track Telegram channel analytics."
+msgstr "Зарегистрируйся в Kronyr, чтобы искать и отслеживать аналитику Telegram-каналов."
+
+msgid "Confirm password"
+msgstr "Подтверди пароль"
+
+msgid "Create account →"
+msgstr "Создать аккаунт →"
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Login here"
+msgstr "Войти"
+

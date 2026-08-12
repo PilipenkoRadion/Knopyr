@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Добавить канал — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Add channel — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Аналитика</span>
-<h1 class="kr-title">Добавить канал</h1>
-<p class="kr-subtitle">Укажи username (@channel) или числовой ID — название, описание и первый снимок статистики подтянутся из Telegram автоматически.</p>
+<span class="kr-eyebrow">{% trans "Analytics" %}</span>
+<h1 class="kr-title">{% trans "Add channel" %}</h1>
+<p class="kr-subtitle">{% trans "Enter a username (@channel) or numeric ID — the name, description and first statistics snapshot will be pulled from Telegram automatically." %}</p>
 
 <div class="kr-card">
   <form method="post">
@@ -14,9 +15,9 @@
       <label class="kr-label">{{ form.channel_id.label }}</label>
       {{ form.channel_id }}
       {% if form.channel_id.errors %}<div class="kr-error">⚠ {{ form.channel_id.errors|striptags }}</div>{% endif %}
-      <div class="kr-hint">Например: @durov или -1001234567890</div>
+      <div class="kr-hint">{% trans "e.g. @durov or -1001234567890" %}</div>
     </div>
-    <button type="submit" class="kr-btn">Добавить →</button>
+    <button type="submit" class="kr-btn">{% trans "Add →" %}</button>
   </form>
 </div>
 

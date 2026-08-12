@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ group.group_name }} — Kronyr{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Группа</span>
+<span class="kr-eyebrow">{% trans "Group" %}</span>
 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
   <div>
     <h1 class="kr-title" style="margin-bottom:4px;">{{ group.group_name }}</h1>
@@ -10,7 +11,7 @@
   </div>
   <form method="post" action="{% url 'telegram_group_refresh' group.pk %}">
     {% csrf_token %}
-    <button type="submit" class="kr-btn kr-btn-sm">🔄 Обновить статистику</button>
+    <button type="submit" class="kr-btn kr-btn-sm">{% trans "🔄 Refresh statistics" %}</button>
   </form>
 </div>
 
@@ -20,20 +21,20 @@
 
 {% if latest %}
   <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0;">
-    <span class="kr-badge">👥 {{ latest.members }} участников</span>
-    <span class="kr-badge kr-badge-muted">🙋 {{ latest.active_participants }} активных</span>
-    <span class="kr-badge kr-badge-muted">💬 {{ latest.messages_per_active_user }} сообщ./чел.</span>
+    <span class="kr-badge">👥 {{ latest.members }} {% trans "members" %}</span>
+    <span class="kr-badge kr-badge-muted">🙋 {{ latest.active_participants }} {% trans "active" %}</span>
+    <span class="kr-badge kr-badge-muted">💬 {{ latest.messages_per_active_user }} {% trans "msg/person" %}</span>
   </div>
-  <p class="kr-hint" style="margin-bottom: 24px;">Последний снимок: {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
+  <p class="kr-hint" style="margin-bottom: 24px;">{% trans "Last snapshot:" %} {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
 {% endif %}
 
 {% if metrics|length > 1 %}
   <div class="kr-card">
-    <p class="kr-label" style="margin-bottom:16px;">Участники во времени</p>
+    <p class="kr-label" style="margin-bottom:16px;">{% trans "Members over time" %}</p>
     <canvas id="membersChart" height="90"></canvas>
   </div>
   <div class="kr-card">
-    <p class="kr-label" style="margin-bottom:16px;">Активные участники</p>
+    <p class="kr-label" style="margin-bottom:16px;">{% trans "Active members" %}</p>
     <canvas id="activeChart" height="90"></canvas>
   </div>
 
@@ -48,7 +49,7 @@
       data: {
         labels,
         datasets: [
-          { label: 'Участники', data: {{ chart_members|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
+          { label: '{% trans "Members" %}', data: {{ chart_members|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
         ]
       },
       options: {
@@ -65,7 +66,7 @@
       data: {
         labels,
         datasets: [
-          { label: 'Активные участники', data: {{ chart_active|safe }}, borderColor: '#4ade80', tension: 0.3 },
+          { label: '{% trans "Active members" %}', data: {{ chart_active|safe }}, borderColor: '#4ade80', tension: 0.3 },
         ]
       },
       options: {
@@ -80,12 +81,12 @@
 {% elif metrics|length == 1 %}
   <div class="kr-card kr-empty">
     <div class="kr-empty-icon">📈</div>
-    <p class="kr-subtitle" style="margin:0;">Пока только один снимок статистики. Нажми «Обновить статистику», чтобы начать строить график динамики.</p>
+    <p class="kr-subtitle" style="margin:0;">{% trans "Only one statistics snapshot so far. Click “Refresh statistics” to start building the trend chart." %}</p>
   </div>
 {% else %}
   <div class="kr-card kr-empty">
     <div class="kr-empty-icon">📈</div>
-    <p class="kr-subtitle" style="margin:0;">Статистики ещё нет. Нажми «Обновить статистику» выше.</p>
+    <p class="kr-subtitle" style="margin:0;">{% trans "No statistics yet. Click “Refresh statistics” above." %}</p>
   </div>
 {% endif %}
 

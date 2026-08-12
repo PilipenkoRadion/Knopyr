@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Search — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Search — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Аналитика</span>
-<h1 class="kr-title">Поиск канала или группы</h1>
-<p class="kr-subtitle">Введите username или числовой ID — данные подтягиваются из Telegram в реальном времени.</p>
+<span class="kr-eyebrow">{% trans "Analytics" %}</span>
+<h1 class="kr-title">{% trans "Search for a channel or group" %}</h1>
+<p class="kr-subtitle">{% trans "Enter a username or numeric ID — data is fetched from Telegram in real time." %}</p>
 
 <div class="kr-card">
   <form method="post">
@@ -14,7 +15,7 @@
       {{ form.search_query }}
       {% if form.search_query.errors %}<div class="kr-error">⚠ {{ form.search_query.errors|striptags }}</div>{% endif %}
     </div>
-    <button type="submit" class="kr-btn">Найти →</button>
+    <button type="submit" class="kr-btn">{% trans "Search →" %}</button>
   </form>
 </div>
 
@@ -26,38 +27,38 @@
           <h2 style="font-weight: 700; font-size: 1.3rem; margin: 0 0 4px;">
             {{ result.title }}
             {% if result.verified %}<span style="color: var(--accent);">✓</span>{% endif %}
-            <span class="kr-badge kr-badge-muted" style="margin-left:6px; vertical-align: middle;">{% if result.is_group %}группа{% else %}канал{% endif %}</span>
+            <span class="kr-badge kr-badge-muted" style="margin-left:6px; vertical-align: middle;">{% if result.is_group %}{% trans "group" %}{% else %}{% trans "channel" %}{% endif %}</span>
           </h2>
           <p class="kr-channel-meta" style="margin-bottom: 16px;">{{ result.channel_id }}</p>
         </div>
       </div>
 
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
-        <span class="kr-badge">👥 {{ result.subscribers }} {% if result.is_group %}участников{% else %}подписчиков{% endif %}</span>
+        <span class="kr-badge">👥 {{ result.subscribers }} {% if result.is_group %}{% trans "members" %}{% else %}{% trans "subscribers" %}{% endif %}</span>
 
         {% if result.is_group %}
-          <span class="kr-badge kr-badge-muted">🙋 {{ result.active_participants }} активных за 30 постов</span>
-          <span class="kr-badge kr-badge-muted">💬 {{ result.messages_per_active_user }} сообщ./чел.</span>
+          <span class="kr-badge kr-badge-muted">🙋 {{ result.active_participants }} {% trans "active out of last 30 posts" %}</span>
+          <span class="kr-badge kr-badge-muted">💬 {{ result.messages_per_active_user }} {% trans "msg/person" %}</span>
         {% else %}
-          <span class="kr-badge kr-badge-muted">👁 {{ result.avg_views }} ср. просмотров</span>
-          <span class="kr-badge kr-badge-muted">↗ {{ result.avg_forwards }} ср. репостов</span>
-          <span class="kr-badge kr-badge-muted">📊 {{ result.engagement_rate }}% вовлечённость</span>
-          <span class="kr-badge kr-badge-muted">🖼 {{ result.media_ratio }}% с медиа</span>
+          <span class="kr-badge kr-badge-muted">👁 {{ result.avg_views }} {% trans "avg. views" %}</span>
+          <span class="kr-badge kr-badge-muted">↗ {{ result.avg_forwards }} {% trans "avg. forwards" %}</span>
+          <span class="kr-badge kr-badge-muted">📊 {{ result.engagement_rate }}% {% trans "engagement" %}</span>
+          <span class="kr-badge kr-badge-muted">🖼 {{ result.media_ratio }}% {% trans "with media" %}</span>
         {% endif %}
 
         {% if result.online_count %}
-          <span class="kr-badge" style="background: var(--success-soft); color: var(--success);">🟢 {{ result.online_count }} онлайн</span>
+          <span class="kr-badge" style="background: var(--success-soft); color: var(--success);">🟢 {{ result.online_count }} {% trans "online" %}</span>
         {% endif %}
       </div>
 
       <p class="kr-hint" style="margin-bottom: 16px;">
-        Проанализировано {{ result.posts_analyzed }} последних постов
-        {% if result.last_post_date %} · последний пост {{ result.last_post_date|date:"d.m.Y H:i" }}{% endif %}
+        {% blocktrans with count=result.posts_analyzed %}Analyzed {{ count }} recent posts{% endblocktrans %}
+        {% if result.last_post_date %} · {% trans "last post" %} {{ result.last_post_date|date:"d.m.Y H:i" }}{% endif %}
       </p>
 
       {% if not result.is_group and result.top_post_text %}
         <div style="background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 16px;">
-          <p class="kr-hint" style="margin: 0 0 6px;">🔥 Топ-пост · {{ result.top_post_views }} просмотров</p>
+          <p class="kr-hint" style="margin: 0 0 6px;">🔥 {% trans "Top post" %} · {{ result.top_post_views }} {% trans "views" %}</p>
           <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">{{ result.top_post_text }}{% if result.top_post_text|length >= 120 %}…{% endif %}</p>
         </div>
       {% endif %}
@@ -71,13 +72,13 @@
           <form method="post" action="{% url 'telegram_group_add' %}" style="display:inline;">
             {% csrf_token %}
             <input type="hidden" name="group_id" value="{{ result.channel_id }}">
-            <button type="submit" class="kr-btn kr-btn-sm">+ Добавить в отслеживание</button>
+            <button type="submit" class="kr-btn kr-btn-sm">{% trans "+ Track this" %}</button>
           </form>
         {% else %}
           <form method="post" action="{% url 'telegram_channel_add' %}" style="display:inline;">
             {% csrf_token %}
             <input type="hidden" name="channel_id" value="{{ result.channel_id }}">
-            <button type="submit" class="kr-btn kr-btn-sm">+ Добавить в отслеживание</button>
+            <button type="submit" class="kr-btn kr-btn-sm">{% trans "+ Track this" %}</button>
           </form>
         {% endif %}
       </div>
@@ -85,7 +86,7 @@
   {% else %}
     <div class="kr-card kr-empty">
       <div class="kr-empty-icon">🔍</div>
-      <p class="kr-subtitle" style="margin: 0;">Канал или группа не найдены. Проверьте username/ID и попробуйте снова.</p>
+      <p class="kr-subtitle" style="margin: 0;">{% trans "Channel or group not found. Check the username/ID and try again." %}</p>
     </div>
   {% endif %}
 {% endif %}

@@ -1,29 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Login — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Login — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Account</span>
-<h1 class="kr-title">Sign in to Kronyr</h1>
-<p class="kr-subtitle">Use your Kronyr site account. This is separate from your Telegram login, which you'll connect after signing in.</p>
+<span class="kr-eyebrow">{% trans "Account" %}</span>
+<h1 class="kr-title">{% trans "Sign in to Kronyr" %}</h1>
+<p class="kr-subtitle">{% trans "Use your Kronyr site account. This is separate from your Telegram login, which you'll connect after signing in." %}</p>
 
 <div class="kr-card">
   <form method="post">
     {% csrf_token %}
     <div class="kr-field">
-      <label class="kr-label">Username</label>
+      <label class="kr-label">{% trans "Username" %}</label>
       {{ form.username }}
     </div>
     <div class="kr-field">
-      <label class="kr-label">Password</label>
+      <label class="kr-label">{% trans "Password" %}</label>
       {{ form.password }}
     </div>
     {% if form.errors %}
-      <div class="kr-error mb-3">⚠ Invalid username or password.</div>
+      <div class="kr-error mb-3">{% trans "⚠ Invalid username or password." %}</div>
     {% endif %}
-    <button type="submit" class="kr-btn mt-2">Login →</button>
+    <button type="submit" class="kr-btn mt-2">{% trans "Login →" %}</button>
   </form>
 </div>
 
-<p class="kr-subtitle mt-3" style="margin-bottom: 0;">Don't have an account? <a href="{% url 'register' %}" style="color: var(--accent); font-weight: 600;">Register here</a></p>
+<p class="kr-subtitle mt-3" style="margin-bottom: 0;">{% trans "Don't have an account?" %} <a href="{% url 'register' %}" style="color: var(--accent); font-weight: 600;">{% trans "Register here" %}</a></p>
 
 {% endblock %}

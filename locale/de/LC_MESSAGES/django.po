@@ -1,0 +1,307 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kronyr 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-13 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+
+msgid "Kronyr — Telegram Analytics"
+msgstr "Kronyr — Telegram-Analyse"
+
+msgid "Channels"
+msgstr "Kanäle"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Logout"
+msgstr "Abmelden"
+
+msgid "Connecting Telegram — Kronyr"
+msgstr "Telegram verbinden — Kronyr"
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "Enter the code from Telegram"
+msgstr "Code aus Telegram eingeben"
+
+msgid "The code was sent to the Telegram app on the specified number."
+msgstr "Der Code wurde an die Telegram-App unter der angegebenen Nummer gesendet."
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Confirm →"
+msgstr "Bestätigen →"
+
+msgid "← Change number"
+msgstr "← Nummer ändern"
+
+msgid "Two-factor authentication password"
+msgstr "Passwort für die Zwei-Faktor-Authentifizierung"
+
+msgid "This account has 2FA enabled — enter the Telegram cloud password."
+msgstr "Für dieses Konto ist 2FA aktiviert — gib das Telegram-Cloud-Passwort ein."
+
+msgid "Connect →"
+msgstr "Verbinden →"
+
+msgid "Connect your Telegram account"
+msgstr "Telegram-Konto verbinden"
+
+msgid "You only need to do this once — Kronyr uses this account to read public channel and group statistics."
+msgstr "Das ist nur einmal nötig — Kronyr nutzt dieses Konto, um öffentliche Statistiken von Kanälen und Gruppen zu lesen."
+
+msgid "In international format, e.g. +380501234567"
+msgstr "Im internationalen Format, z. B. +380501234567"
+
+msgid "Send code →"
+msgstr "Code senden →"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "🔄 Refresh statistics"
+msgstr "🔄 Statistik aktualisieren"
+
+msgid "subscribers"
+msgstr "Abonnenten"
+
+msgid "avg. views"
+msgstr "ø Aufrufe"
+
+msgid "avg. forwards"
+msgstr "ø Weiterleitungen"
+
+msgid "engagement"
+msgstr "Interaktion"
+
+msgid "with media"
+msgstr "mit Medien"
+
+msgid "Last snapshot:"
+msgstr "Letzter Snapshot:"
+
+msgid "Subscribers over time"
+msgstr "Abonnenten im Zeitverlauf"
+
+msgid "Views and engagement"
+msgstr "Aufrufe und Interaktion"
+
+msgid "Subscribers"
+msgstr "Abonnenten"
+
+msgid "Avg. views"
+msgstr "Ø Aufrufe"
+
+msgid "Engagement %"
+msgstr "Interaktion %"
+
+msgid "Only one statistics snapshot so far. Click “Refresh statistics” to start building the trend chart."
+msgstr "Bisher gibt es nur einen Statistik-Snapshot. Klicke auf „Statistik aktualisieren“, um den Verlaufsgraphen aufzubauen."
+
+msgid "No statistics yet. Click “Refresh statistics” above."
+msgstr "Es gibt noch keine Statistik. Klicke oben auf „Statistik aktualisieren“."
+
+msgid "Analytics"
+msgstr "Analytik"
+
+msgid "Add channel — Kronyr"
+msgstr "Kanal hinzufügen — Kronyr"
+
+msgid "Add channel"
+msgstr "Kanal hinzufügen"
+
+msgid "Enter a username (@channel) or numeric ID — the name, description and first statistics snapshot will be pulled from Telegram automatically."
+msgstr "Gib einen Benutzernamen (@channel) oder eine numerische ID an — Name, Beschreibung und der erste Statistik-Snapshot werden automatisch aus Telegram übernommen."
+
+msgid "e.g. @durov or -1001234567890"
+msgstr "z. B. @durov oder -1001234567890"
+
+msgid "Add →"
+msgstr "Hinzufügen →"
+
+msgid "Channels — Kronyr"
+msgstr "Kanäle — Kronyr"
+
+msgid "Tracked Telegram channels. Open a channel to see the trend charts."
+msgstr "Verfolgte Telegram-Kanäle. Öffne einen Kanal, um die Verlaufsdiagramme zu sehen."
+
+msgid "+ Add channel"
+msgstr "+ Kanal hinzufügen"
+
+msgid "added"
+msgstr "hinzugefügt am"
+
+msgid "Open →"
+msgstr "Öffnen →"
+
+msgid "No channels added yet."
+msgstr "Noch keine Kanäle hinzugefügt."
+
+msgid "+ Add first channel"
+msgstr "+ Ersten Kanal hinzufügen"
+
+msgid "← Back"
+msgstr "← Zurück"
+
+msgid "Next →"
+msgstr "Weiter →"
+
+msgid "Search — Kronyr"
+msgstr "Suche — Kronyr"
+
+msgid "Search for a channel or group"
+msgstr "Kanal oder Gruppe suchen"
+
+msgid "Enter a username or numeric ID — data is fetched from Telegram in real time."
+msgstr "Gib einen Benutzernamen oder eine numerische ID ein — die Daten werden in Echtzeit aus Telegram geladen."
+
+msgid "Search →"
+msgstr "Suchen →"
+
+msgid "group"
+msgstr "Gruppe"
+
+msgid "channel"
+msgstr "Kanal"
+
+msgid "members"
+msgstr "Mitglieder"
+
+msgid "active out of last 30 posts"
+msgstr "aktiv in den letzten 30 Beiträgen"
+
+msgid "msg/person"
+msgstr "Nachr./Person"
+
+msgid "online"
+msgstr "online"
+
+msgid "Analyzed %(count)s recent posts"
+msgstr "%(count)s letzte Beiträge analysiert"
+
+msgid "last post"
+msgstr "letzter Beitrag"
+
+msgid "Top post"
+msgstr "Top-Beitrag"
+
+msgid "views"
+msgstr "Aufrufe"
+
+msgid "+ Track this"
+msgstr "+ Zum Tracking hinzufügen"
+
+msgid "Channel or group not found. Check the username/ID and try again."
+msgstr "Kanal oder Gruppe nicht gefunden. Überprüfe Benutzername/ID und versuche es erneut."
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "Members over time"
+msgstr "Mitglieder im Zeitverlauf"
+
+msgid "Active members"
+msgstr "Aktive Mitglieder"
+
+msgid "Members"
+msgstr "Mitglieder"
+
+msgid "Add group — Kronyr"
+msgstr "Gruppe hinzufügen — Kronyr"
+
+msgid "Add group"
+msgstr "Gruppe hinzufügen"
+
+msgid "Enter a username (@group) or numeric chat ID — the name, description and first statistics snapshot will be pulled from Telegram automatically."
+msgstr "Gib einen Benutzernamen (@group) oder eine numerische Chat-ID an — Name, Beschreibung und der erste Statistik-Snapshot werden automatisch aus Telegram übernommen."
+
+msgid "e.g. @kronyr_chat or -1001234567890"
+msgstr "z. B. @kronyr_chat oder -1001234567890"
+
+msgid "Groups — Kronyr"
+msgstr "Gruppen — Kronyr"
+
+msgid "Tracked groups"
+msgstr "Verfolgte Gruppen"
+
+msgid "+ Add group"
+msgstr "+ Gruppe hinzufügen"
+
+msgid "No groups tracked yet."
+msgstr "Noch keine Gruppen verfolgt."
+
+msgid "+ Add your first group"
+msgstr "+ Erste Gruppe hinzufügen"
+
+msgid "Login — Kronyr"
+msgstr "Anmelden — Kronyr"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Sign in to Kronyr"
+msgstr "Bei Kronyr anmelden"
+
+msgid "Use your Kronyr site account. This is separate from your Telegram login, which you'll connect after signing in."
+msgstr "Verwende dein Kronyr-Website-Konto. Das ist getrennt von deinem Telegram-Login, den du nach der Anmeldung verbindest."
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "⚠ Invalid username or password."
+msgstr "⚠ Ungültiger Benutzername oder ungültiges Passwort."
+
+msgid "Login →"
+msgstr "Anmelden →"
+
+msgid "Don't have an account?"
+msgstr "Noch kein Konto?"
+
+msgid "Register here"
+msgstr "Hier registrieren"
+
+msgid "Register — Kronyr"
+msgstr "Registrieren — Kronyr"
+
+msgid "Get started"
+msgstr "Loslegen"
+
+msgid "Create your account"
+msgstr "Konto erstellen"
+
+msgid "Sign up for Kronyr to search and track Telegram channel analytics."
+msgstr "Registriere dich bei Kronyr, um Telegram-Kanal-Analysen zu suchen und zu verfolgen."
+
+msgid "Confirm password"
+msgstr "Passwort bestätigen"
+
+msgid "Create account →"
+msgstr "Konto erstellen →"
+
+msgid "Already have an account?"
+msgstr "Bereits ein Konto?"
+
+msgid "Login here"
+msgstr "Hier anmelden"
+

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ channel.channel_name }} — Kronyr{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Канал</span>
+<span class="kr-eyebrow">{% trans "Channel" %}</span>
 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
   <div>
     <h1 class="kr-title" style="margin-bottom:4px;">{{ channel.channel_name }}</h1>
@@ -10,7 +11,7 @@
   </div>
   <form method="post" action="{% url 'telegram_channel_refresh' channel.pk %}">
     {% csrf_token %}
-    <button type="submit" class="kr-btn kr-btn-sm">🔄 Обновить статистику</button>
+    <button type="submit" class="kr-btn kr-btn-sm">{% trans "🔄 Refresh statistics" %}</button>
   </form>
 </div>
 
@@ -20,22 +21,22 @@
 
 {% if latest %}
   <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0;">
-    <span class="kr-badge">👥 {{ latest.subscribers }} подписчиков</span>
-    <span class="kr-badge kr-badge-muted">👁 {{ latest.avg_views }} ср. просмотров</span>
-    <span class="kr-badge kr-badge-muted">↗ {{ latest.avg_forwards }} ср. репостов</span>
-    <span class="kr-badge kr-badge-muted">📊 {{ latest.engagement_rate }}% вовлечённость</span>
-    <span class="kr-badge kr-badge-muted">🖼 {{ latest.media_ratio }}% с медиа</span>
+    <span class="kr-badge">👥 {{ latest.subscribers }} {% trans "subscribers" %}</span>
+    <span class="kr-badge kr-badge-muted">👁 {{ latest.avg_views }} {% trans "avg. views" %}</span>
+    <span class="kr-badge kr-badge-muted">↗ {{ latest.avg_forwards }} {% trans "avg. forwards" %}</span>
+    <span class="kr-badge kr-badge-muted">📊 {{ latest.engagement_rate }}% {% trans "engagement" %}</span>
+    <span class="kr-badge kr-badge-muted">🖼 {{ latest.media_ratio }}% {% trans "with media" %}</span>
   </div>
-  <p class="kr-hint" style="margin-bottom: 24px;">Последний снимок: {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
+  <p class="kr-hint" style="margin-bottom: 24px;">{% trans "Last snapshot:" %} {{ latest.collected_at|date:"d.m.Y H:i" }}</p>
 {% endif %}
 
 {% if metrics|length > 1 %}
   <div class="kr-card">
-    <p class="kr-label" style="margin-bottom:16px;">Подписчики во времени</p>
+    <p class="kr-label" style="margin-bottom:16px;">{% trans "Subscribers over time" %}</p>
     <canvas id="subsChart" height="90"></canvas>
   </div>
   <div class="kr-card">
-    <p class="kr-label" style="margin-bottom:16px;">Просмотры и вовлечённость</p>
+    <p class="kr-label" style="margin-bottom:16px;">{% trans "Views and engagement" %}</p>
     <canvas id="engChart" height="90"></canvas>
   </div>
 
@@ -50,7 +51,7 @@
       data: {
         labels,
         datasets: [
-          { label: 'Подписчики', data: {{ chart_subscribers|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
+          { label: '{% trans "Subscribers" %}', data: {{ chart_subscribers|safe }}, borderColor: '#6d8cff', backgroundColor: 'rgba(109,140,255,0.12)', fill: true, tension: 0.3 },
         ]
       },
       options: {
@@ -67,8 +68,8 @@
       data: {
         labels,
         datasets: [
-          { label: 'Ср. просмотры', data: {{ chart_avg_views|safe }}, borderColor: '#4ade80', tension: 0.3 },
-          { label: 'Вовлечённость %', data: {{ chart_engagement|safe }}, borderColor: '#f87171', tension: 0.3 },
+          { label: '{% trans "Avg. views" %}', data: {{ chart_avg_views|safe }}, borderColor: '#4ade80', tension: 0.3 },
+          { label: '{% trans "Engagement %" %}', data: {{ chart_engagement|safe }}, borderColor: '#f87171', tension: 0.3 },
         ]
       },
       options: {
@@ -83,12 +84,12 @@
 {% elif metrics|length == 1 %}
   <div class="kr-card kr-empty">
     <div class="kr-empty-icon">📈</div>
-    <p class="kr-subtitle" style="margin:0;">Пока только один снимок статистики. Нажми «Обновить статистику», чтобы начать строить график динамики.</p>
+    <p class="kr-subtitle" style="margin:0;">{% trans "Only one statistics snapshot so far. Click “Refresh statistics” to start building the trend chart." %}</p>
   </div>
 {% else %}
   <div class="kr-card kr-empty">
     <div class="kr-empty-icon">📈</div>
-    <p class="kr-subtitle" style="margin:0;">Статистики ещё нет. Нажми «Обновить статистику» выше.</p>
+    <p class="kr-subtitle" style="margin:0;">{% trans "No statistics yet. Click “Refresh statistics” above." %}</p>
   </div>
 {% endif %}
 

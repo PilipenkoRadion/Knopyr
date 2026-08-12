@@ -1,10 +1,11 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Kronyr — Telegram Analytics{% endblock %}</title>
+  <title>{% block title %}{% trans "Kronyr — Telegram Analytics" %}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -410,6 +411,18 @@
       margin-bottom: 20px;
       line-height: 1.5;
     }
+
+    /* LANGUAGE SWITCHER */
+    .kr-lang-select {
+      background-color: var(--bg-input);
+      border: 1.5px solid var(--border-color-light);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -420,14 +433,25 @@
         <span class="kr-brand-dot"></span>Kronyr
       </a>
       <div class="kr-nav-links">
-        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channels_list' %}active{% endif %}" href="{% url 'telegram_channels_list' %}">Channels</a>
-        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_groups_list' %}active{% endif %}" href="{% url 'telegram_groups_list' %}">Groups</a>
-        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channel_add' %}active{% endif %}" href="{% url 'telegram_channel_add' %}">Add</a>
-        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channel_search' %}active{% endif %}" href="{% url 'telegram_channel_search' %}">Search</a>
+        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channels_list' %}active{% endif %}" href="{% url 'telegram_channels_list' %}">{% trans "Channels" %}</a>
+        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_groups_list' %}active{% endif %}" href="{% url 'telegram_groups_list' %}">{% trans "Groups" %}</a>
+        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channel_add' %}active{% endif %}" href="{% url 'telegram_channel_add' %}">{% trans "Add" %}</a>
+        <a class="kr-nav-link {% if request.resolver_match.url_name == 'telegram_channel_search' %}active{% endif %}" href="{% url 'telegram_channel_search' %}">{% trans "Search" %}</a>
+        <form action="{% url 'set_language' %}" method="post" style="margin:0;">
+          {% csrf_token %}
+          <input name="next" type="hidden" value="{{ request.path }}">
+          <select name="language" onchange="this.form.submit()" class="kr-lang-select">
+            {% get_current_language as CURRENT_LANGUAGE %}
+            {% get_available_languages as AVAILABLE_LANGUAGES %}
+            {% for code, name in AVAILABLE_LANGUAGES %}
+              <option value="{{ code }}" {% if code == CURRENT_LANGUAGE %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </form>
         {% if user.is_authenticated %}
           <form method="post" action="{% url 'logout' %}" style="margin:0;">
             {% csrf_token %}
-            <button type="submit" class="kr-logout-btn">Logout</button>
+            <button type="submit" class="kr-logout-btn">{% trans "Logout" %}</button>
           </form>
         {% endif %}
       </div>

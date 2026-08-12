@@ -1,17 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Подключение Telegram — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Connecting Telegram — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Настройка</span>
-<h1 class="kr-title">Подключите Telegram-аккаунт</h1>
-<p class="kr-subtitle">Нужно один раз — Kronyr использует этот аккаунт, чтобы читать открытую статистику каналов и групп.</p>
+<span class="kr-eyebrow">{% trans "Setup" %}</span>
+<h1 class="kr-title">{% trans "Connect your Telegram account" %}</h1>
+<p class="kr-subtitle">{% trans "You only need to do this once — Kronyr uses this account to read public channel and group statistics." %}</p>
 
 <div class="kr-stepper">
-  <div class="kr-step active"><span class="kr-step-dot">1</span>Телефон</div>
+  <div class="kr-step active"><span class="kr-step-dot">1</span>{% trans "Phone" %}</div>
   <div class="kr-step-line"></div>
-  <div class="kr-step"><span class="kr-step-dot">2</span>Код</div>
+  <div class="kr-step"><span class="kr-step-dot">2</span>{% trans "Code" %}</div>
   <div class="kr-step-line"></div>
-  <div class="kr-step"><span class="kr-step-dot">3</span>Пароль</div>
+  <div class="kr-step"><span class="kr-step-dot">3</span>{% trans "Password" %}</div>
 </div>
 
 <div class="kr-card">
@@ -21,9 +22,9 @@
       <label class="kr-label">{{ form.phone.label }}</label>
       {{ form.phone }}
       {% if form.phone.errors %}<div class="kr-error">⚠ {{ form.phone.errors|striptags }}</div>{% endif %}
-      <div class="kr-hint">В международном формате, например +380501234567</div>
+      <div class="kr-hint">{% trans "In international format, e.g. +380501234567" %}</div>
     </div>
-    <button type="submit" class="kr-btn">Отправить код →</button>
+    <button type="submit" class="kr-btn">{% trans "Send code →" %}</button>
   </form>
 </div>
 

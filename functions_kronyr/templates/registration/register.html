@@ -1,33 +1,34 @@
 {% extends "base.html" %}
-{% block title %}Register — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Register — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Get started</span>
-<h1 class="kr-title">Create your account</h1>
-<p class="kr-subtitle">Sign up for Kronyr to search and track Telegram channel analytics.</p>
+<span class="kr-eyebrow">{% trans "Get started" %}</span>
+<h1 class="kr-title">{% trans "Create your account" %}</h1>
+<p class="kr-subtitle">{% trans "Sign up for Kronyr to search and track Telegram channel analytics." %}</p>
 
 <div class="kr-card">
   <form method="post">
     {% csrf_token %}
     <div class="kr-field">
-      <label class="kr-label">Username</label>
+      <label class="kr-label">{% trans "Username" %}</label>
       {{ form.username }}
       {% if form.username.errors %}<div class="kr-error">⚠ {{ form.username.errors|striptags }}</div>{% endif %}
     </div>
     <div class="kr-field">
-      <label class="kr-label">Password</label>
+      <label class="kr-label">{% trans "Password" %}</label>
       {{ form.password1 }}
       {% if form.password1.errors %}<div class="kr-error">⚠ {{ form.password1.errors|striptags }}</div>{% endif %}
     </div>
     <div class="kr-field">
-      <label class="kr-label">Confirm password</label>
+      <label class="kr-label">{% trans "Confirm password" %}</label>
       {{ form.password2 }}
       {% if form.password2.errors %}<div class="kr-error">⚠ {{ form.password2.errors|striptags }}</div>{% endif %}
     </div>
-    <button type="submit" class="kr-btn mt-2">Create account →</button>
+    <button type="submit" class="kr-btn mt-2">{% trans "Create account →" %}</button>
   </form>
 </div>
 
-<p class="kr-subtitle mt-3" style="margin-bottom: 0;">Already have an account? <a href="{% url 'login' %}" style="color: var(--accent); font-weight: 600;">Login here</a></p>
+<p class="kr-subtitle mt-3" style="margin-bottom: 0;">{% trans "Already have an account?" %} <a href="{% url 'login' %}" style="color: var(--accent); font-weight: 600;">{% trans "Login here" %}</a></p>
 
 {% endblock %}

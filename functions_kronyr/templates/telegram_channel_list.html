@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Каналы — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Channels — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Аналитика</span>
-<h1 class="kr-title">Каналы</h1>
-<p class="kr-subtitle">Отслеживаемые Telegram-каналы. Открой канал, чтобы посмотреть графики динамики.</p>
+<span class="kr-eyebrow">{% trans "Analytics" %}</span>
+<h1 class="kr-title">{% trans "Channels" %}</h1>
+<p class="kr-subtitle">{% trans "Tracked Telegram channels. Open a channel to see the trend charts." %}</p>
 
 <div style="margin-bottom: 20px;">
-  <a href="{% url 'telegram_channel_add' %}" class="kr-btn">+ Добавить канал</a>
+  <a href="{% url 'telegram_channel_add' %}" class="kr-btn">{% trans "+ Add channel" %}</a>
 </div>
 
 <div class="kr-card">
@@ -16,25 +17,25 @@
       <div class="kr-channel-row">
         <div>
           <a href="{% url 'telegram_channel_detail' channel.pk %}" class="kr-channel-name" style="color: var(--text-primary); display:block;">{{ channel.channel_name }}</a>
-          <div class="kr-channel-meta">{{ channel.channel_id }} · добавлен {{ channel.created_at|date:"d.m.Y" }}</div>
+          <div class="kr-channel-meta">{{ channel.channel_id }} · {% trans "added" %} {{ channel.created_at|date:"d.m.Y" }}</div>
         </div>
-        <a href="{% url 'telegram_channel_detail' channel.pk %}" class="kr-btn kr-btn-outline kr-btn-sm">Открыть →</a>
+        <a href="{% url 'telegram_channel_detail' channel.pk %}" class="kr-btn kr-btn-outline kr-btn-sm">{% trans "Open →" %}</a>
       </div>
     {% endfor %}
   {% else %}
     <div class="kr-empty">
       <div class="kr-empty-icon">📡</div>
-      <p class="kr-subtitle" style="margin: 0 0 16px;">Пока нет добавленных каналов.</p>
-      <a href="{% url 'telegram_channel_add' %}" class="kr-btn">+ Добавить первый канал</a>
+      <p class="kr-subtitle" style="margin: 0 0 16px;">{% trans "No channels added yet." %}</p>
+      <a href="{% url 'telegram_channel_add' %}" class="kr-btn">{% trans "+ Add first channel" %}</a>
     </div>
   {% endif %}
 </div>
 
 {% if is_paginated %}
   <div style="display:flex; gap:8px; margin-top:16px; justify-content:center;">
-    {% if page_obj.has_previous %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.previous_page_number }}">← Назад</a>{% endif %}
+    {% if page_obj.has_previous %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.previous_page_number }}">{% trans "← Back" %}</a>{% endif %}
     <span class="kr-hint" style="align-self:center;">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>{% endif %}
+    {% if page_obj.has_next %}<a class="kr-btn kr-btn-outline kr-btn-sm" href="?page={{ page_obj.next_page_number }}">{% trans "Next →" %}</a>{% endif %}
   </div>
 {% endif %}
 

@@ -1,17 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Подключение Telegram — Kronyr{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Connecting Telegram — Kronyr" %}{% endblock %}
 {% block content %}
 
-<span class="kr-eyebrow">Настройка</span>
-<h1 class="kr-title">Введите код из Telegram</h1>
-<p class="kr-subtitle">Код пришёл в приложение Telegram на указанный номер.</p>
+<span class="kr-eyebrow">{% trans "Setup" %}</span>
+<h1 class="kr-title">{% trans "Enter the code from Telegram" %}</h1>
+<p class="kr-subtitle">{% trans "The code was sent to the Telegram app on the specified number." %}</p>
 
 <div class="kr-stepper">
-  <div class="kr-step done"><span class="kr-step-dot">✓</span>Телефон</div>
+  <div class="kr-step done"><span class="kr-step-dot">✓</span>{% trans "Phone" %}</div>
   <div class="kr-step-line"></div>
-  <div class="kr-step active"><span class="kr-step-dot">2</span>Код</div>
+  <div class="kr-step active"><span class="kr-step-dot">2</span>{% trans "Code" %}</div>
   <div class="kr-step-line"></div>
-  <div class="kr-step"><span class="kr-step-dot">3</span>Пароль</div>
+  <div class="kr-step"><span class="kr-step-dot">3</span>{% trans "Password" %}</div>
 </div>
 
 <div class="kr-card">
@@ -22,8 +23,8 @@
       {{ form.code }}
       {% if form.code.errors %}<div class="kr-error">⚠ {{ form.code.errors|striptags }}</div>{% endif %}
     </div>
-    <button type="submit" class="kr-btn">Подтвердить →</button>
-    <a href="{% url 'telegram_auth_phone' %}" class="kr-btn kr-btn-outline" style="margin-left:8px;">← Изменить номер</a>
+    <button type="submit" class="kr-btn">{% trans "Confirm →" %}</button>
+    <a href="{% url 'telegram_auth_phone' %}" class="kr-btn kr-btn-outline" style="margin-left:8px;">{% trans "← Change number" %}</a>
   </form>
 </div>
 

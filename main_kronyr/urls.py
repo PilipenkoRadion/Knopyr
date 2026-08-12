@@ -24,6 +24,7 @@ router.register(r"groups", TelegramGroupViewSet, basename="telegramgroups")
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('login/', KronyrLoginView.as_view(), name='login'),
     path('register/', RegisterView.as_view(), name='register'),
     path('logout/', LogoutView.as_view(next_page='login'), name='logout'),
@@ -35,5 +36,4 @@ urlpatterns = [
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('', RedirectView.as_view(pattern_name='telegram_channels_list', permanent=False)),
     path('', include('functions_kronyr.urls')),
-    path('i18n/', include('django.conf.urls.i18n')),
 ]
